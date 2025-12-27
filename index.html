@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Surprise!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a0033 0%, #4a0072 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        /* Main container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Header decoration */
+        .header-container {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .header-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            background: linear-gradient(to right, #ff8a00, #e52e71, #9b4dff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .header-title::before, .header-title::after {
+            content: "🎉";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+        }
+        
+        .header-title::before {
+            left: -50px;
+        }
+        
+        .header-title::after {
+            right: -50px;
+        }
+        
+        .subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: #ffccff;
+            margin-bottom: 15px;
+        }
+        
+        .date-display {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            border: 2px dashed #ff66cc;
+            color: #ffccff;
+        }
+        
+        /* Button styling */
+        .button-container {
+            position: relative;
+            margin: 30px 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .birthday-button {
+            background: linear-gradient(45deg, #ff0080, #ff8a00);
+            border: none;
+            padding: 20px 50px;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 0, 128, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-weight: bold;
+            letter-spacing: 1px;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .birthday-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 0, 128, 0.6);
+        }
+        
+        .birthday-button:active {
+            transform: translateY(0);
+        }
+        
+        .birthday-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff8a00, #ff0080);
+            z-index: -1;
+            border-radius: 60px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .birthday-button:hover::before {
+            opacity: 1;
+        }
+        
+        .button-icon {
+            margin-right: 15px;
+            animation: bounce 2s infinite;
+        }
+        
+        /* Landing page styling (hidden by default) */
+        .landing-page {
+            display: none;
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            margin-top: 30px;
+            color: #333;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .celebrant-section {
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .celebrant-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 10px solid #ffccff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        
+        .celebrant-name {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            background: linear-gradient(to right, #ff0080, #ff8a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .birthday-wishes {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+        
+        .signature {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #ff0080;
+            margin-top: 20px;
+            text-align: right;
+            padding-right: 20px;
+        }
+        
+        .music-controls {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 204, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .music-controls button {
+            background: #ff0080;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin: 10px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .music-controls button:hover {
+            background: #ff3399;
+            transform: scale(1.05);
+        }
+        
+        .music-icon {
+            margin-right: 10px;
+        }
+        
+        /* Animation for the button icon */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Animation for landing page */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Animation for celebrant image */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            font-size: 2rem;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        .decoration-1 { top: 10%; left: 5%; animation: float 6s infinite; }
+        .decoration-2 { top: 5%; right: 10%; animation: float 8s infinite; }
+        .decoration-3 { bottom: 15%; left: 10%; animation: float 7s infinite; }
+        .decoration-4 { bottom: 5%; right: 5%; animation: float 9s infinite; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .celebrant-image {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .celebrant-section {
+                padding: 25px;
+            }
+            
+            .header-title::before, .header-title::after {
+                font-size: 1.5rem;
+            }
+            
+            .header-title::before {
+                left: -30px;
+            }
+            
+            .header-title::after {
+                right: -30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .birthday-button {
+                padding: 18px 30px;
+                font-size: 1.5rem;
+            }
+            
+            .header-title::before, .header-title::after {
+                display: none;
+            }
+            
+            .celebrant-image {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .decoration {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-container">
+            <h1 class="header-title">Today's Special Celebration!</h1>
+            <p class="subtitle">A wonderful day filled with joy and happiness</p>
+            <div class="date-display">
+                <i class="fas fa-calendar-alt"></i> 
+                <span id="current-date">Loading date...</span>
+            </div>
+        </div>
+        
+        <!-- Decorative elements -->
+        <div class="decoration decoration-1">🎈</div>
+        <div class="decoration decoration-2">🎁</div>
+        <div class="decoration decoration-3">✨</div>
+        <div class="decoration decoration-4">🥳</div>
+        
+        <!-- Clickable Button -->
+        <div class="button-container">
+            <button class="birthday-button" id="birthday-btn">
+                <span class="button-icon">🎂</span>
+                Click to Reveal Birthday Surprise!
+            </button>
+        </div>
+        
+        <!-- Landing Page (Initially Hidden) -->
+        <div class="landing-page" id="landing-page">
+            <div class="celebrant-section">
+                <img src="shelly.jpeg" alt="Celebrant" class="celebrant-image">
+                <h2 class="celebrant-name">Happy Birthday, Shelly!</h2>
+                <div class="birthday-wishes">
+                    <p>Wishing you a day filled with happiness, joy, and all the things that make you smile! May this year bring you endless opportunities, unforgettable moments, and dreams that come true.</p>
+                    <p>You deserve all the love and happiness in the world today and always. May your birthday be as amazing as you are, surrounded by loved ones and filled with beautiful memories.</p>
+                    <p>Here's to celebrating you today and always! Cheers to another year of amazing adventures and wonderful experiences!</p>
+                </div>
+                <div class="signature">With lots of love,<br>Richie_5G</div>
+                
+                <!-- Music Controls -->
+                <div class="music-controls">
+                    <p><i class="fas fa-music"></i> </p>
+                    <div>
+                        <button id="play-btn">
+                            <span class="music-icon">▶️</span> Play Music
+                        </button>
+                        <button id="pause-btn">
+                            <span class="music-icon">⏸️</span> Pause Music
+                        </button>
+                        <button id="volume-up">
+                            <span class="music-icon">🔊</span> Volume Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio Element for Birthday Song -->
+    <audio id="birthday-song" loop>
+        <source src="happy-birthday-357371.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <script>
+        // Set current date
+        const currentDate = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = currentDate.toLocaleDateString('en-US', options);
+        
+        // Get DOM elements
+        const birthdayBtn = document.getElementById('birthday-btn');
+        const landingPage = document.getElementById('landing-page');
+        const birthdaySong = document.getElementById('birthday-song');
+        const playBtn = document.getElementById('play-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const volumeUpBtn = document.getElementById('volume-up');
+        
+        // Button click event to show landing page
+        birthdayBtn.addEventListener('click', function() {
+            // Hide the button and show landing page
+            birthdayBtn.style.display = 'none';
+            landingPage.style.display = 'block';
+            
+            // Play birthday song
+            birthdaySong.play().catch(e => {
+                console.log("Autoplay prevented. User needs to interact first.");
+                // Show message to click play button
+                alert("Click the 'Play Music' button to start the birthday song!");
+            });
+            
+            // Change header
+            document.querySelector('.header-title').textContent = "Happy Birthday Celebration to Shelly!";
+            document.querySelector('.subtitle').textContent = "We're celebrating an amazing person today!";
+        });
+        
+        // Music control buttons
+        playBtn.addEventListener('click', function() {
+            birthdaySong.play();
+        });
+        
+        pauseBtn.addEventListener('click', function() {
+            birthdaySong.pause();
+        });
+        
+        volumeUpBtn.addEventListener('click', function() {
+            if (birthdaySong.volume < 1) {
+                birthdaySong.volume = Math.min(1, birthdaySong.volume + 0.2);
+            }
+        });
+        
+        // Add some confetti effect on button click
+        birthdayBtn.addEventListener('click', function() {
+            createConfetti();
+        });
+        
+        // Simple confetti effect
+        function createConfetti() {
+            const confettiCount = 100;
+            const confettiContainer = document.createElement('div');
+            confettiContainer.style.position = 'fixed';
+            confettiContainer.style.top = '0';
+            confettiContainer.style.left = '0';
+            confettiContainer.style.width = '100%';
+            confettiContainer.style.height = '100%';
+            confettiContainer.style.pointerEvents = 'none';
+            confettiContainer.style.zIndex = '999';
+            document.body.appendChild(confettiContainer);
+            
+            const emojis = ['🎉', '🎊', '🎈', '🎁', '🥳', '✨', '🎂', '🥂'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.position = 'absolute';
+                confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-50px';
+                confetti.style.opacity = Math.random() * 0.7 + 0.3;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confettiContainer.appendChild(confetti);
+                
+                // Animation
+                const animation = confetti.animate([
+                    { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate(${Math.random() * 200 - 100}px, 100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove confetti after animation
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+            
+            // Remove container after all confetti is gone
+            setTimeout(() => {
+                confettiContainer.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
